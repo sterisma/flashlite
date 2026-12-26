@@ -1,0 +1,31 @@
+{
+    "name": "sterisma/flashlite",
+    "description": "Liteweight MVC Framework that just works.",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Sterisma\\Flashlite\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Galih Sterisma",
+            "email": "sterisma@gmail.com",
+            "homepage": "https://github.com/sterisma",
+            "role": "Developer"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "php": "^8.1",
+        "psr/container": "^2.0",
+        "psr/http-message": "^2.0",
+        "nyholm/psr7-server": "^1.1",
+        "nyholm/psr7": "^1.8"
+    },
+    "version": "1.0.0",
+    "bin": [
+        "bin/flash"
+    ]
+}

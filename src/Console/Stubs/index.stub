@@ -1,0 +1,49 @@
+<?php
+
+declare(strict_types=1);
+
+use Sterisma\Flashlite\Application\Flashlite;
+use Sterisma\Flashlite\Middlewares\CorsMiddleware;
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+$app = new Flashlite(dirname(__DIR__));
+
+$app->config(
+    'app.debug',
+    filter_var(
+        $_ENV['APP_DEBUG'] ?? false,
+        FILTER_VALIDATE_BOOLEAN
+    )
+);
+
+$app->config(
+    'log.enable',
+    filter_var(
+        $_ENV['LOG_ENABLE'] ?? false,
+        FILTER_VALIDATE_BOOLEAN
+    )
+);
+
+$app->config(
+    'logger.path',
+    dirname(__DIR__) . '/{{ root }}/storage/logs/app.log'
+);
+
+$app->config(
+    'view.path',
+    dirname(__DIR__) . '/{{ root }}/Views'
+);
+
+$app->middleware(CorsMiddleware::class);
+
+// Default welcome route.
+$app->sayHello();
+
+// Load application routes.
+//$app->loadRoutesFromDirectory(
+    //dirname(__DIR__) . '/{{ root }}/Routes'
+//);
+
+// Run application.
+$app->run();

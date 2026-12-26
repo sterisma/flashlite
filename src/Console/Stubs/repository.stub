@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use Sterisma\Flashlite\Application\BaseRepository;
+
+final class {{ class }} extends BaseRepository
+{
+    protected function table(): string
+    {
+        return '';
+    }
+
+    protected function dto(): string
+    {
+        return '';
+    }
+}

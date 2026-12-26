@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use JsonSerializable;
+use Override;
+
+final readonly class {{ class }} implements JsonSerializable
+{
+    #[Override]
+    public function jsonSerialize(): mixed 
+    {
+        return [];
+    }
+}

@@ -1,0 +1,119 @@
+Panduan Singkat Penggunaan Flashlite
+
+
+====================================
+(1). Instalasi
+====================================
+    Untuk dapat menginstal Flashlite sebagai dependensi projek kamu membutuhkan composer.
+    jika kamu belum tahu composer, silakan kunjungi situs resmi composer.
+    unduh composer dan instal ke komputer mu.
+
+    Setelah composer berhasil terinstal, buka file composer.json
+    kemudian tambahkan baris kode berikut di akhir:
+
+        "repositories": [
+            {
+                "type": "path",
+                "url": "../path/to/your/flashlite",
+		"options": {
+		   "symlink": false,
+		   "reference": "none"
+		}
+            }
+        ]
+
+    pada "url" isi dengan alamat file dimana folder flashlite berada.
+
+    Setelah selesai menambahkan baris kode di atas, kamu bisa membuka command prompt (CMD)
+    lalu ketik perintah:
+
+        composer require sterisma/flashlite
+
+    bagi pengguna apache/xampp, karena php eksekutabel tidak bisa diakses secara global 
+    maka ketikan perintah di bawah ini:
+
+        C:\xampp\composer\composer require sterisma/flashlite
+
+    Perhatian:
+        perintah 'C:\xampp\composer\composer' karena saya asumsikan bahwa xampp diinstal di drive C dan xampp diinstal di dalamnya,
+        jika instalasi xampp mu berbeda maka silakan sesuaikan.
+
+====================================
+(2). Struktur Folder projek
+====================================
+    Untuk mendapatkan hasil yang maksimal dalam menggunakan Flashlite, sangat disarankan folder projek kamu mengikuti 
+    standar yang saya sarankan.
+
+    Perhatian:
+        bagi pengguna Apache/XAMPP silakan baca file: pengguna_apache_xampp.txt 
+
+    Saya sarankan agar struktur folder anda seperti berikut:
+
+    project_anda/
+    │
+    ├── public/
+    │   ├── assets/
+    │   └── index.php 
+    │
+    ├── src/
+    │   ├── Controllers/
+    │   ├── Models/
+    │   ├── Routes/
+    │   ├── Dtos/
+    │   └── Views/
+    │
+    ├── vendor/
+    │
+    ├── composer.json
+    ├── composer.lock
+    ├── .gitignore
+    ├── README.md
+    └── .env 
+
+
+====================================
+(3). Console (CLI)
+====================================
+    untuk kemudahan pengguna, Flashlite dilengkapi dengan flash cli.
+    kamu bisa membuat kelas kustom dengan bantuan flash cli.
+
+    Untuk menggunakan flash cli, buka command prompt (CMD)
+    lalu ketikan perintah:
+
+        .\vendor\bin\flash
+
+    Perhatian:
+        Untuk pengguna apache/xampp tambahkan 'C:/xampp/php/php' sebelumnya.
+
+    Help command akan tampil di console seperti di bawah:
+
+        Flashlite Console
+        ---------------------------------------------------------------
+        list                           List available commands
+        config:database                Generate database configuration
+        make:controller                Create a controller
+        make:repo                      Create a repository
+        make:dto                       Create a DTO
+        make:route                     Create a Group of routes
+        make:view                      Create a view. view must be like this: folder/viewfile
+        make:middleware                Create a Middleware
+        make:config                    Create a user's defined configuration file. This config file is not depended by Flashlite.
+        serve                          Start development server
+
+    Gunakan flash cli sesuai kebutuhan kamu.
+
+
+====================================
+(4). Menjalankan Aplikasi
+====================================
+    Untuk Menjalankan aplikasi yang sudah kamu buat, kamu bisa menggunakan flash cli.
+    ketikan perintah pada command prompt:
+
+        ./vendor/bin/flash serve
+
+    Perhatian:
+        - Untuk pengguna apache/xampp jika ingin menjalankan aplikasi via flash cli,
+          jangan lupa tambahkan 'C:/xampp/php/php' sebelumnya.
+
+        - Untuk pengguna apache/xampp juga bisa menjalankan aplikasi via xampp seperti biasanya
+          dengan mengikuti syarat pada file: pengguna_apache_xampp.txt

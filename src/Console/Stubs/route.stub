@@ -1,0 +1,11 @@
+<?php
+
+use Sterisma\Flashlite\Routing\RouteCollector;
+
+/**
+* @var \Sterisma\Flashlite\Application\Flashlite $app
+*/
+
+$app->group("{{ path }}", function (RouteCollector $router) {
+    $router->get("", []);
+});

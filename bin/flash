@@ -1,0 +1,82 @@
+#!/usr/bin/env php
+<?php
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+use Sterisma\Flashlite\Console\CommandRegistry;
+use Sterisma\Flashlite\Console\Commands\InitCommand;
+use Sterisma\Flashlite\Console\Commands\ConfigDatabaseCommand;
+use Sterisma\Flashlite\Console\Commands\ListCommand;
+use Sterisma\Flashlite\Console\Commands\MakeApiCommand;
+use Sterisma\Flashlite\Console\Commands\MakeControllerCommand;
+use Sterisma\Flashlite\Console\Commands\MakeDtoCommand;
+use Sterisma\Flashlite\Console\Commands\MakeMiddlewareCommand;
+use Sterisma\Flashlite\Console\Commands\MakeRepositoryCommand;
+use Sterisma\Flashlite\Console\Commands\MakeRouteCommand;
+use Sterisma\Flashlite\Console\Commands\MakeUserConfigCommand;
+use Sterisma\Flashlite\Console\Commands\MakeViewCommand;
+use Sterisma\Flashlite\Console\Commands\ServeCommand;
+use Sterisma\Flashlite\Console\Kernel;
+use Sterisma\Flashlite\Console\PhpExecutableLocator;
+
+$registry = new CommandRegistry();
+
+$phpLocator = new PhpExecutableLocator();
+
+$kernel = new Kernel(
+    $registry,
+    $phpLocator->locate()
+);
+
+$registry->register(
+    new ListCommand(
+        $registry
+    )
+);
+
+$registry->register(
+    new InitCommand()
+);
+
+$registry->register(
+    new ConfigDatabaseCommand()
+);
+
+$registry->register(
+    new MakeControllerCommand()
+);
+
+$registry->register(
+    new MakeRepositoryCommand()
+);
+
+$registry->register(
+    new MakeDtoCommand()
+);
+
+$registry->register(
+    new MakeRouteCommand()
+);
+
+$registry->register(
+    new MakeViewCommand()
+);
+
+$registry->register(
+    new MakeApiCommand()
+);
+
+$registry->register(
+    new MakeMiddlewareCommand()
+);
+
+$registry->register(
+    new MakeUserConfigCommand()
+);
+
+// Run development server
+$registry->register(
+    new ServeCommand($kernel)
+);
+
+exit($kernel->handle($argv));

@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Sterisma\Flashlite\Http\RequestHandlerInterface;
+use Sterisma\Flashlite\Middlewares\MiddlewareInterface;
+
+
+final class {{ class }} implements MiddlewareInterface
+{
+    public function process(
+        ServerRequestInterface $request,
+        RequestHandlerInterface $handler
+    ): ResponseInterface {
+
+        return $handler->handle(
+            $request
+        );
+    }
+}

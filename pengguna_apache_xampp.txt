@@ -1,0 +1,80 @@
+Untuk dapat menjalankan Flashlite di dalam Apache atau XAMPP,
+ada beberapa hal yang harus Anda lakukan.
+
+(1) Struktur Folder Project
+    Saya sarankan agar struktur folder anda seperti berikut:
+
+    project_anda/
+    │
+    ├── public/
+    │   ├── index.php
+    │   └── .htaccess   <-- htaccess yang pertama
+    │
+    ├── src/
+    │   ├── Controllers/
+    │   ├── Models/
+    │   ├── Routes/
+    │   ├── Views/
+    │   └── .htaccess   <-- htaccess yang kedua
+    │
+    ├── vendor/
+    │
+    ├── composer.json
+    ├── composer.lock
+    ├── .gitignore
+    ├── .env
+    └── .htaccess       <-- htaccess yang ketiga
+
+
+(2) Membuat HTACCESS
+    Setelah membuat struktur folder, silakan buat 3 file .htaccess
+    di lokasi yang saya beri tunjuk.
+
+    [2.1] HTACCESS yang Pertama 
+    berikut isi file .htaccess yang pertama:
+
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+
+
+    [2.2] HTACCESS yang Kedua
+    berikut isi file .htaccess yang kedua:
+
+    Deny from all
+
+
+    [2.3] HTACCESS yang Ketiga
+    berikut isi file .htaccess yang ketiga:
+
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [QSA,L]
+
+
+(3) Minimum index.php 
+    isi file index.php dengan kode berikut:
+
+    <?php
+
+    use Sterisma\Flashlite\Application\Flashlite;
+
+    require __DIR__ . "../../vendor/autoload.php";
+
+    // buat instans baru
+    $app = new Flashlite(dirname(__DIR__));
+
+    // silakan tulis route mu disini
+    $app->get("/hello", function() {
+        return html("<h1>Hello World</h1>");
+    });
+
+    $app->get("/hello/{nama}", function(string $nama) {
+        return html("<h1>Hello {$nama}</h1>");
+    });
+
+    // jalankan server
+    $app->run();
+
+
