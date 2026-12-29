@@ -56,11 +56,14 @@ final class ExceptionHandler implements ExceptionHandlerInterface
                 'message' => $exception->getMessage(),
             ];
 
+        $json = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_PRETTY_PRINT);
+        if ($json === false) {
+            $json = '{"error":"Internal Server Error","message":"Failed to encode exception payload"}';
+        }
+
         $response
             ->getBody()
-            ->write(
-                json_encode($payload, JSON_PRETTY_PRINT)
-            );
+            ->write($json);
 
         $statusCode = ($exception instanceof HttpException) ?
             $exception->getStatusCode() :
